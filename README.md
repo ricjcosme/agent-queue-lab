@@ -8,7 +8,7 @@ An executable companion to [Designing a multi-agent task queue that survives fai
 
 The initial acceptance run on 5 December 2026 passed all **53 of 53 checks**: 27 unit/API/PostgreSQL tests, 20 resilience scenarios, four naive-versus-durable comparisons and two actual service interruption demonstrations. In the duplicate-effect comparison, the naive profile created two remote records and the durable profile created one. In the stale-worker comparison, only the durable profile preserved the newer generation's canonical artifact.
 
-After addressing both test-infrastructure warnings and rebuilding the images, the v0.1.0 release candidate passed all 53 checks again on 5 December 2026, including a strict pytest run with `-W error` and no warnings. Local acceptance is complete; hosted CI and release publication remain pending. See [validation evidence](docs/validation.md) and [release checklist](docs/release.md).
+After addressing both test-infrastructure warnings and rebuilding the images, the v0.1.0 release candidate passed all 53 checks again on 5 December 2026, including a strict pytest run with `-W error` and no warnings. Local acceptance and the initial GitHub-hosted acceptance run (47574517361) both passed. The CI action versions have since been updated to address Node.js runtime deprecation annotations; the updated workflow must pass before release tagging. See [validation evidence](docs/validation.md) and [release checklist](docs/release.md).
 
 ## Start the lab
 

@@ -2,7 +2,7 @@
 
 This is a locally accepted release candidate, not an already published GitHub release. The Python package and API already identify themselves as version `0.1.0`.
 
-Local acceptance completed on 2026-12-05: 53/53 checks passed, including a strict warning-free pytest run. See [validation evidence](validation.md). Git initialization, publication, hosted CI and tagging remain pending.
+Local acceptance completed on 2026-12-05: 53/53 checks passed, including a strict warning-free pytest run. See [validation evidence](validation.md). The repository has been initialized and pushed. Hosted run 47574517361 passed both jobs. A CI-only update addresses its Node.js 20 deprecation annotations; a successful rerun on the updated commit and release tagging remain pending.
 
 ## 1. Rebuild and validate — passed on 2026-12-05
 
@@ -26,7 +26,7 @@ Required results:
 
 Record the new output, environment and date in [validation.md](validation.md). Do not label the release accepted if any check fails. Optional real LLM integration is not a release gate for the default simulator; disclose its untested status.
 
-## 2. Initialize an independent repository
+## 2. Initialize an independent repository — completed
 
 The project may be located inside an existing parent Git checkout. Initialize a separate repository inside the project directory so that its initial commit and tag do not affect the parent.
 
@@ -48,7 +48,7 @@ Verify that the reported top-level path is the project directory, that `.env` is
 git commit -m "Initial Agent Queue Lab release candidate"
 ```
 
-## 3. Publish and verify CI
+## 3. Publish and verify CI — initial run passed
 
 Create an empty GitHub repository named `agent-queue-lab` in the intended account or organization. Use an authenticated GitHub CLI session or the GitHub web interface. Review repository visibility before publishing.
 
@@ -62,7 +62,9 @@ The example explicitly selects public visibility. Use it only when public public
 
 Wait for the `Queue lab acceptance` workflow on the initial commit to complete successfully. Inspect its unit and PostgreSQL/resilience jobs. Fix any failures and repeat the validation before tagging.
 
-## 4. Tag and publish
+## 4. Verify updated CI, tag and publish
+
+The checkout and Python setup actions have been upgraded to v6. Commit these workflow and evidence changes, push them to the existing remote, and verify the resulting run before tagging. Do not initialize the repository or create the GitHub remote again.
 
 Once the accepted commit has passed CI, record its SHA and the successful CI run in the validation evidence. Update the changelog and release status as appropriate, commit those documentation changes, and ensure the final commit passes CI.
 

@@ -24,4 +24,4 @@ Initial educational release of Agent Queue Lab.
 - API tests migrated away from the deprecated Starlette TestClient integration to HTTPX ASGI transport.
 - Pytest's on-disk cache provider disabled for unprivileged containers.
 
-The rebuilt release candidate passed all 53 checks again on 2026-12-05. The strict pytest run passed 27 tests in 3.73 seconds without warnings; all resilience, comparison and interruption checks passed. GitHub publication and hosted CI remain pending. See [validation evidence](docs/validation.md) and [release checklist](docs/release.md).
+The rebuilt release candidate passed all 53 checks again on 2026-12-05. The strict pytest run passed 27 tests in 3.73 seconds without warnings; all resilience, comparison and interruption checks passed. The initial GitHub-hosted run (47574517361) passed both jobs. Updated checkout and Python setup actions to v6 for native Node.js 24 support; final CI verification and release tagging remain pending. See [validation evidence](docs/validation.md) and [release checklist](docs/release.md).

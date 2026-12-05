@@ -1,8 +1,34 @@
 # Validation evidence
 
+## GitHub-hosted acceptance — 2026-12-05
+
+Status: **success**. Both jobs passed on branch `main` after the initial repository push.
+
+Evidence: operator-supplied output of `gh run watch --exit-status`.
+
+- Workflow: Queue lab acceptance
+- Run ID: `47574517361`
+- Commit title: Initial Agent Queue Lab v0.1.0
+
+| Job | Job ID | Duration | Result |
+|---|---|---|---|
+| postgres-and-resilience | 145844665461 | 3m 04s | Passed |
+| unit | 145844665800 | 23s | Passed |
+
+All scheduled build, test, comparative and interruption steps succeeded. The failure-only log collection step was correctly skipped, and cleanup succeeded. This provides independent hosted acceptance in addition to the local acceptance evidence below. Exact individual test counts and the commit SHA are not shown in the supplied hosted-run summary.
+
+The run reported two non-blocking Node.js 20 deprecation annotations for `actions/checkout@v4` and `actions/setup-python@v5`. GitHub forced these actions to execute using Node.js 24. The workflow has subsequently been updated to `actions/checkout@v6` and `actions/setup-python@v6`, both using the Node.js 24 runtime. These are CI-only changes; application code and test behavior are unchanged. The updated workflow still needs a successful hosted run before tagging.
+
+The recorded run can be inspected with:
+
+```bash
+gh run view 47574517361
+gh run view 47574517361 --json headSha,conclusion,url
+```
+
 ## Release-candidate acceptance — 2026-12-05
 
-Status: **53/53 checks passed, zero failures, zero pytest warnings.** The local acceptance gate for v0.1.0 is satisfied; repository publication and hosted CI remain pending.
+Status: **53/53 checks passed, zero failures, zero pytest warnings.** The local acceptance gate for v0.1.0 was satisfied. Subsequent hosted acceptance is recorded above.
 
 Evidence: operator-supplied terminal transcript of the post-remediation rebuild and full acceptance run in `/workspace/agent-queue-lab`.
 
@@ -122,8 +148,8 @@ Both remediation changes were validated by the rebuilt release-candidate run doc
 
 ## Outstanding verification
 
-- Git initialization, commit identity, publication and release tag.
-- GitHub Actions execution on the published repository.
+- Record the final release commit identity and publish the release tag.
+- Confirm hosted CI succeeds after the Node.js 24 action upgrades.
 - Optional real OpenAI-compatible LLM inference.
 - Exact article-to-code paragraph mapping: the public article URL was inaccessible during preparation.
 - Dependency/image locking and reproducibility beyond the documented version ranges.
