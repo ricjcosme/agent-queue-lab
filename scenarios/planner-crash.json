@@ -1,0 +1,10 @@
+{
+  "faults": [
+    {
+      "task_key": "planner",
+      "point": "before_complete",
+      "action": "crash",
+      "remaining": 1
+    }
+  ]
+}

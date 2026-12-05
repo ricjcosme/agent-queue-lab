@@ -1,0 +1,91 @@
+x-app: &app
+  build: .
+  environment: &env
+    DATABASE_URL: postgresql://lab:${POSTGRES_PASSWORD:-lab-only-password}@db:5432/queue
+    REMOTE_URL: http://mock-git:8090
+    API_URL: http://api:8080
+    LEASE_SECONDS: ${LEASE_SECONDS:-8}
+    POLL_SECONDS: ${POLL_SECONDS:-0.25}
+    LLM_BASE_URL: ${LLM_BASE_URL:-}
+    LLM_API_KEY: ${LLM_API_KEY:-}
+    LLM_MODEL: ${LLM_MODEL:-}
+  depends_on:
+    migrate:
+      condition: service_completed_successfully
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: lab
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lab-only-password}
+      POSTGRES_DB: queue
+    volumes:
+      - queue-data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U lab -d queue']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  remote-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: lab
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lab-only-password}
+      POSTGRES_DB: remote
+    volumes:
+      - remote-data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U lab -d remote']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  migrate:
+    build: .
+    environment: *env
+    command: [aql, migrate]
+    depends_on:
+      db:
+        condition: service_healthy
+  mock-git:
+    build: .
+    environment:
+      REMOTE_DATABASE_URL: postgresql://lab:${POSTGRES_PASSWORD:-lab-only-password}@remote-db:5432/remote
+    command: [uvicorn, agent_queue.mock_git:app, --host, 0.0.0.0, --port, '8090']
+    depends_on:
+      remote-db:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8090/health')"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+  api:
+    <<: *app
+    command: [uvicorn, agent_queue.api:app, --host, 0.0.0.0, --port, '8080']
+    ports:
+      - '127.0.0.1:${LAB_PORT:-8080}:8080'
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health')"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+  scheduler:
+    <<: *app
+    command: [aql, scheduler]
+    restart: unless-stopped
+  worker:
+    <<: *app
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      mock-git:
+        condition: service_healthy
+    command: [aql, worker]
+    deploy:
+      replicas: ${WORKER_COUNT:-3}
+    restart: unless-stopped
+volumes:
+  queue-data:
+  remote-data:

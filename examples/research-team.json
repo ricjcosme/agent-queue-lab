@@ -1,0 +1,1 @@
+{"title":"Compare two synthetic research findings","template":"research","profile":"durable","remote_mode":"lookup","provider":"simulated","tenant":"research-team","max_running":2,"max_claims":30,"max_attempts":4,"deadline_seconds":600}

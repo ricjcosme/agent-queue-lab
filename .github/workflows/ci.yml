@@ -1,0 +1,30 @@
+name: Queue lab acceptance
+on: [push, pull_request]
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install '.[test]'
+      - run: pytest -m 'not integration and not e2e'
+  postgres-and-resilience:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LEASE_SECONDS: '4'
+      WORKER_COUNT: '3'
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up --build -d --wait
+      - run: make test
+      - run: make test-resilience
+      - run: make compare
+      - run: make demo-restart
+      - run: make demo-db-outage
+      - if: failure()
+        run: docker compose logs --no-color
+      - if: always()
+        run: docker compose down -v

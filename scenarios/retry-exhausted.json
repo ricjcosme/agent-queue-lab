@@ -1,0 +1,11 @@
+{
+  "max_attempts": 2,
+  "faults": [
+    {
+      "task_key": "developer",
+      "point": "after_claim",
+      "action": "retry",
+      "remaining": 2
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "faults": [
+    {
+      "task_key": "developer",
+      "point": "before_complete",
+      "action": "pause",
+      "remaining": 1
+    }
+  ]
+}

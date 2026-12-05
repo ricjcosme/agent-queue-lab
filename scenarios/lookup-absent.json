@@ -1,0 +1,11 @@
+{
+  "remote_mode": "lookup",
+  "faults": [
+    {
+      "task_key": "publish",
+      "point": "after_prepare",
+      "action": "crash",
+      "remaining": 1
+    }
+  ]
+}

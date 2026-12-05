@@ -1,0 +1,10 @@
+{
+  "faults": [
+    {
+      "task_key": "publish",
+      "point": "after_remote",
+      "action": "crash",
+      "remaining": 1
+    }
+  ]
+}
